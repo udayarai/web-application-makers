@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>chitter</title>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="/static/style.css" />
+
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li>
+                    <a href="#">Login</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <main>
+            <h1>Welcome to Chitter 💬</h1>
+            
+            <!-- We'll use Jinja's `for` loop to iterate over all books -->
+            
+            {% for peep in peeps %}
+            <div class="t-peep-container">
+            <!-- We can use {{ placeholders }} in HTML attributes too -->
+                <p class="t-peep">{{peep.peep}}</p>
+                <p class="t-peep-by">- {{peep.user.username}}, 
+                    {{peep.date_time.strftime('%Y/%m/%d at %H:%M')}}
+                </p>   
+            </div>           
+            {% endfor %}
+            
+            <!-- Jinja isn't Python, so we need an endfor to close the loop -->               
+            
+
+        </main>
+        <!-- This is a link to another page. -->
+        <!-- The browser will send `GET /books/new` when the user clicks this -->
+        <!-- <a href="/books/new">Add a new book</a> -->
+    </body>
+</html>

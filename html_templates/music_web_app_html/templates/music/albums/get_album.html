@@ -1,0 +1,12 @@
+<html>
+    <head></head>
+    <body>
+        <h1>{{album.title}}</h1>
+        <p class="release-year">Release year: {{album.release_year}}</p>
+        {% for artist in artists %}
+            {% if artist.id == album.artist_id %}
+                <p>Artist: {{artist.name}}</p>
+            {% endif %}
+        {% endfor %}
+    </body>
+</html>

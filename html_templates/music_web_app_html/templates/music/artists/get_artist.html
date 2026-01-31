@@ -1,0 +1,12 @@
+<html>
+    <head></head>
+    <body>
+        <h1>{{artist.name}}</h1>
+        <p class="genre">Genre: {{artist.genre}}</p>
+        {% for album in albums %}
+            {% if artist.id == album.artist_id %}
+                <a href="/albums/{{album.id}}"><p class="album-title">{{album.title}}</p></a>
+            {% endif %}
+        {% endfor %}
+    </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Artists List</title>
+    </head>
+    <body>
+        <h1>Artists</h1>
+        {% if artists | length > 0 %}
+            {% for artist in artists %}
+                <p>
+                    <a href="/artists/{{artist.id}}">{{artist.name}}</a>
+                </p>
+            {% endfor %}
+        {% else %}
+            <div>
+                <p>No artists yet!</p>
+            </div>
+        {% endif %}
+        <a href="/artists/new" style="border: 1px solid; padding: 0.25rem;">Add a new artist</a>
+    </body>
+</html>

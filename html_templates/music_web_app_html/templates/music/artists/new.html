@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add new artist</title>
+</head>
+<body>
+    <h1>New Artist</h1>
+    <p class = "t-errors">
+        There were errors with your submission: {{errors}}
+    </p>
+    <form action="/artists" method="post">
+        <p>
+            <label for="name">Title</label>
+            <input type="text" name="name" id="name">
+        </p>
+        <p>
+            <label for="genre">Genre</label>
+            <input type="text" name="genre" id="genre">
+        </p>
+        <p>
+            <input type="submit" value="Create Artist">
+        </p>
+
+    </form>
+</body>
+</html>

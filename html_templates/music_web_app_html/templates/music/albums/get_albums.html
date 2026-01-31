@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <h1>Albums</h1>
+        {% if albums | length > 0 %}
+            {% for album in albums %}
+                <div>
+                    <p class="albums">
+                        <a href="/albums/{{album.id}}">Title: <i>{{album.title}}</i>, Released: {{album.release_year}}</a>
+                    </p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div>
+                <p>No albums yet!</p>
+            </div>
+        {% endif %}
+
+        <a href="/albums/new">Add a new album</a>
+    </body>
+</html>
